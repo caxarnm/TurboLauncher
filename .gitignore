@@ -5,3 +5,5 @@ build/
 local.properties
 *.apk
 *.jks
+.tools/
+__pycache__/

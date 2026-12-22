@@ -1,0 +1,2 @@
+package net.minecraft.client.gui.screen.ingame;
+public abstract class HandledScreen<T extends net.minecraft.screen.ScreenHandler> extends net.minecraft.client.gui.screen.Screen { protected int x,y; protected final T handler=null; protected HandledScreen(){super(null);} private net.minecraft.screen.slot.Slot getSlotAt(double a,double b){return null;} protected void drawSlot(net.minecraft.client.gui.DrawContext c,net.minecraft.screen.slot.Slot s){} protected void drawMouseoverTooltip(net.minecraft.client.gui.DrawContext c,int a,int b){} }

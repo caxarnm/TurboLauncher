@@ -18,6 +18,8 @@
 - `pocket-ui-mod/` — мод Pocket UI
 - `app-overlay/` — всё, что добавляется в движок: Android-код, картинки, `turbo-core.jar`
 - `scripts/apply.py` — накладывает `app-overlay` на движок
+- `tools/` — сборка и проверки без телефона
+- `CLAUDE.md` — память проекта для Claude Code
 
 `turbo-core.jar` собран из папок `launcher-core`, `modrinth-api` и `core-runtime` этого проекта.
 

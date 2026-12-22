@@ -1,0 +1,2 @@
+package net.minecraft.screen;
+public abstract class ScreenHandler { public final net.minecraft.util.collection.DefaultedList<net.minecraft.screen.slot.Slot> slots=new net.minecraft.util.collection.DefaultedList<>(); public final int syncId=0; public net.minecraft.item.ItemStack cur=net.minecraft.item.ItemStack.EMPTY; public net.minecraft.item.ItemStack getCursorStack(){return cur;} public net.minecraft.screen.slot.Slot getSlot(int i){return slots.get(i);} }

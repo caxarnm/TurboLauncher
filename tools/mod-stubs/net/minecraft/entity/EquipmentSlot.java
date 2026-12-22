@@ -1,0 +1,2 @@
+package net.minecraft.entity;
+public enum EquipmentSlot { MAIN("mainhand",0,false),OFF("offhand",1,false),FEET("feet",0,true),LEGS("legs",1,true),CHEST("chest",2,true),HEAD("head",3,true); final String n;final int e;final boolean a; EquipmentSlot(String n,int e,boolean a){this.n=n;this.e=e;this.a=a;} public String getName(){return n;} public boolean isArmorSlot(){return a;} public int getEntitySlotId(){return e;} }

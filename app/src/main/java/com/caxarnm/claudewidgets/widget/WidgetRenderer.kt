@@ -142,8 +142,8 @@ private class Render(val ctx: Context, val s: JSONObject, val net: Boolean, widg
         }
         Kind.PROFILE -> profile()
         Kind.SALE -> sale(w, h)
-        Kind.DEALS -> deals(false, h)
-        Kind.WISHLIST -> deals(true, h)
+        Kind.DEALS -> deals(false, h, w)
+        Kind.WISHLIST -> deals(true, h, w)
         Kind.DASHBOARD -> dashboard(h)
         Kind.INVENTORY -> inventory(h)
         Kind.MESSAGES -> messages(h)
@@ -159,9 +159,9 @@ private class Render(val ctx: Context, val s: JSONObject, val net: Boolean, widg
         val pages = ArrayList<RemoteViews>()
         if (logged) pages.add(if (!small && tall) dashboard(h) else profile())
         pages.add(sale(w, h))
-        pages.add(deals(false, h))
+        pages.add(deals(false, h, w))
         if (!small) {
-            if ((s.optJSONArray("wishlist")?.length() ?: 0) > 0) pages.add(deals(true, h))
+            if ((s.optJSONArray("wishlist")?.length() ?: 0) > 0) pages.add(deals(true, h, w))
             val inv = s.optJSONObject("inventory")
             if (logged && inv != null && !inv.has("error") && (inv.optJSONArray("items")?.length() ?: 0) > 0) pages.add(inventory(h))
             if (MessageStore.load(ctx).length() > 0 || s.has("friends")) pages.add(messages(h))
@@ -240,7 +240,8 @@ private class Render(val ctx: Context, val s: JSONObject, val net: Boolean, widg
         return sb
     }
 
-    fun fillDeal(v: RemoteViews, p: String, d: JSONObject, imgW: Int = 240) {
+    fun fillDeal(v: RemoteViews, p: String, d: JSONObject, imgW: Int = 240, withImg: Boolean = true) {
+        v.setViewVisibility(id("${p}_img"), if (withImg) View.VISIBLE else View.GONE)
         v.setViewVisibility(id(p), View.VISIBLE)
         v.setTextViewText(id("${p}_name"), d.optString("name"))
         v.setTextViewText(id("${p}_price"), priceText(d))
@@ -251,7 +252,7 @@ private class Render(val ctx: Context, val s: JSONObject, val net: Boolean, widg
         v.setOnClickPendingIntent(id(p), openUrl(SteamApi.storeUrl(d.optInt("id"))))
     }
 
-    fun deals(wish: Boolean, h: Float): RemoteViews {
+    fun deals(wish: Boolean, h: Float, w: Float): RemoteViews {
         val v = base(R.layout.widget_deals)
         val list = (if (wish) s.optJSONArray("wishlist") else s.optJSONArray("deals")) ?: JSONArray()
         val rows = ((h - 58f) / 45f).toInt().coerceIn(1, 5)
@@ -262,15 +263,15 @@ private class Render(val ctx: Context, val s: JSONObject, val net: Boolean, widg
             v.setOnClickPendingIntent(R.id.root,
                 if (prefs.steamId == null) openApp() else openUrl("https://store.steampowered.com/wishlist/profiles/${prefs.steamId}/"))
         } else {
-            v.setTextViewText(R.id.title, "Большие скидки")
+            v.setTextViewText(R.id.title, if (w < 230f) "Скидки" else "Большие скидки")
             val daily = s.optJSONObject("daily")
             v.setTextViewText(R.id.subtitle,
-                if (daily != null) "Скидка дня: ${daily.optString("name")} −${daily.optInt("disc")}%"
-                else "${list.length()} ${plural(list.length(), "игра", "игры", "игр")} · от −${prefs.minDiscount}%")
+                if (daily != null && w >= 230f) "Скидка дня: ${daily.optString("name")} −${daily.optInt("disc")}%"
+                else "${list.length()} ${plural(list.length(), "игра", "игры", "игр")} · от −${(0 until list.length()).minOfOrNull { list.getJSONObject(it).optInt("disc") } ?: prefs.minDiscount}%")
             v.setOnClickPendingIntent(R.id.root, openUrl("https://store.steampowered.com/specials"))
         }
         for (i in 1..5) {
-            if (i <= rows && i - 1 < list.length()) fillDeal(v, "row$i", list.getJSONObject(i - 1))
+            if (i <= rows && i - 1 < list.length()) fillDeal(v, "row$i", list.getJSONObject(i - 1), withImg = w >= 230f)
             else v.setViewVisibility(id("row$i"), View.GONE)
         }
         if (list.length() == 0) {
@@ -307,7 +308,7 @@ private class Render(val ctx: Context, val s: JSONObject, val net: Boolean, widg
             else -> ""
         })
         v.setViewVisibility(R.id.subtitle, if (h < 120f) View.GONE else View.VISIBLE)
-        if (h < 140f || list.length() == 0) {
+        if (h < 140f || w < 230f || list.length() == 0) {
             v.setViewVisibility(R.id.chips, View.GONE)
         } else {
             v.setViewVisibility(R.id.chips, View.VISIBLE)

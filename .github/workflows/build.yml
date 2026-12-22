@@ -1,0 +1,70 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  ENGINE_COMMIT: 9423d6054115767b56de7ed0b83ed18fc1eba3c2
+
+jobs:
+  apk:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unpack source archive
+        run: |
+          if [ -f TurboLauncher-source.zip ]; then unzip -qo TurboLauncher-source.zip; fi
+          test -f scripts/apply.py
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Get engine
+        run: |
+          git clone --filter=blob:none https://github.com/AngelAuraMC/Amethyst-Android engine
+          cd engine
+          git checkout "$ENGINE_COMMIT"
+          git submodule update --init --recursive --depth 1
+
+      - name: Get Java 8 for old versions
+        uses: dawidd6/action-download-artifact@v9
+        continue-on-error: true
+        with:
+          workflow: build.yml
+          path: engine/app_pojavlauncher/src/main/assets/components/jre
+          workflow_conclusion: completed
+          repo: AngelAuraMC/angelauramc-openjdk-build
+          branch: buildjre8
+          name: jre8-pojav
+
+      - name: Apply TurboLauncher
+        run: python3 scripts/apply.py engine
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false
+          gradle-version: "9.6.1"
+
+      - name: Build
+        working-directory: engine
+        run: |
+          chmod +x scripts/languagelist_updater.sh
+          ./scripts/languagelist_updater.sh
+          gradle :app_pojavlauncher:assembleDebug --stacktrace
+          cp app_pojavlauncher/build/outputs/apk/debug/app_pojavlauncher-debug.apk ../TurboLauncher.apk
+
+      - name: Publish APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${{ github.run_number }}" TurboLauncher.apk \
+            --target "$GITHUB_SHA" --title "TurboLauncher, сборка ${{ github.run_number }}" \
+            --notes "Скачайте TurboLauncher.apk и установите на телефон."

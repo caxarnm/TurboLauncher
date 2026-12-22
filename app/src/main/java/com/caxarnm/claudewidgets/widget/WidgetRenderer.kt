@@ -223,11 +223,11 @@ private class Render(val ctx: Context, val s: JSONObject, val net: Boolean, widg
     }
 
     // ---------- deals ----------
-    fun priceText(d: JSONObject): CharSequence {
+    fun priceText(d: JSONObject, withOld: Boolean = true): CharSequence {
         val sb = SpannableStringBuilder()
         val orig = d.optString("orig")
         val fin = if (d.optInt("disc") >= 100) "Бесплатно" else d.optString("final")
-        if (orig.isNotEmpty()) {
+        if (withOld && orig.isNotEmpty()) {
             sb.append(orig)
             sb.setSpan(StrikethroughSpan(), 0, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             sb.setSpan(ForegroundColorSpan(MUTED), 0, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
@@ -244,7 +244,7 @@ private class Render(val ctx: Context, val s: JSONObject, val net: Boolean, widg
         v.setViewVisibility(id("${p}_img"), if (withImg) View.VISIBLE else View.GONE)
         v.setViewVisibility(id(p), View.VISIBLE)
         v.setTextViewText(id("${p}_name"), d.optString("name"))
-        v.setTextViewText(id("${p}_price"), priceText(d))
+        v.setTextViewText(id("${p}_price"), priceText(d, withImg))
         val disc = d.optInt("disc")
         v.setTextViewText(id("${p}_badge"), "−$disc%")
         v.setInt(id("${p}_badge"), "setBackgroundResource", if (disc >= 100) R.drawable.badge_free else R.drawable.badge)

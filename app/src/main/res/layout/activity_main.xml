@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Claude Widgets" android:textColor="@color/text" android:textSize="28sp" android:textStyle="bold" android:layout_marginTop="12dp"/>
+    <TextView style="@style/Hint" android:text="Виджеты для рабочего стола. Сейчас доступен Steam — 8 вариантов."/>
+
+    <!-- Аккаунт -->
+    <LinearLayout style="@style/Card">
+        <TextView style="@style/CardTitle" android:text="Аккаунт Steam"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="12dp">
+            <ImageView android:id="@+id/acc_avatar" android:layout_width="56dp" android:layout_height="56dp" android:src="@drawable/avatar_placeholder" android:scaleType="centerCrop"/>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="12dp">
+                <TextView android:id="@+id/acc_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Не выполнен вход" android:textColor="@color/text" android:textSize="16sp" android:textStyle="bold"/>
+                <TextView android:id="@+id/acc_status" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Войдите, чтобы видеть профиль" android:textColor="@color/muted" android:textSize="13sp"/>
+            </LinearLayout>
+        </LinearLayout>
+        <Button android:id="@+id/btn_login" style="@style/BtnPrimary" android:text="Войти через Steam"/>
+        <Button android:id="@+id/btn_manual" style="@style/BtnSecondary" android:text="Ввести ссылку на профиль"/>
+        <Button android:id="@+id/btn_logout" style="@style/BtnSecondary" android:text="Выйти из аккаунта" android:visibility="gone"/>
+        <TextView style="@style/Hint" android:text="Вход идёт на официальной странице Steam. Пароль вводится только там — приложение его не видит и не хранит. Чтобы виджеты что-то показывали, профиль и инвентарь в Steam должны быть открытыми."/>
+    </LinearLayout>
+
+    <!-- API ключ -->
+    <LinearLayout style="@style/Card">
+        <TextView style="@style/CardTitle" android:text="Web API ключ (по желанию)"/>
+        <TextView style="@style/Hint" android:text="С ключом появятся: уровень, число игр, недавние игры с часами и друзья в сети. Ключ бесплатный — нажмите «Получить ключ», в поле домена впишите любое слово (например claudewidgets), скопируйте ключ и вставьте сюда."/>
+        <EditText android:id="@+id/et_key" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginTop="12dp" android:background="@drawable/input_bg" android:paddingStart="14dp" android:paddingEnd="14dp" android:hint="Вставьте ключ" android:textColorHint="@color/muted" android:textColor="@color/text" android:singleLine="true" android:inputType="textVisiblePassword"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Button android:id="@+id/btn_get_key" style="@style/BtnSecondary" android:layout_width="0dp" android:layout_weight="1" android:layout_marginEnd="6dp" android:text="Получить ключ"/>
+            <Button android:id="@+id/btn_save_key" style="@style/BtnPrimary" android:layout_width="0dp" android:layout_weight="1" android:layout_marginStart="6dp" android:text="Сохранить"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Виджеты -->
+    <LinearLayout style="@style/Card">
+        <TextView style="@style/CardTitle" android:text="Виджеты"/>
+        <TextView style="@style/Hint" android:text="Нажмите «Добавить», и виджет появится на рабочем столе. Размер можно менять — виджеты подстраиваются."/>
+        <LinearLayout android:id="@+id/widget_list" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical"/>
+    </LinearLayout>
+
+    <!-- Настройки -->
+    <LinearLayout style="@style/Card">
+        <TextView style="@style/CardTitle" android:text="Настройки"/>
+        <TextView style="@style/Label" android:text="Оформление виджетов"/>
+        <Spinner android:id="@+id/sp_theme" android:layout_width="match_parent" android:layout_height="48dp"/>
+        <TextView style="@style/Label" android:text="Регион цен"/>
+        <Spinner android:id="@+id/sp_region" android:layout_width="match_parent" android:layout_height="48dp"/>
+        <TextView style="@style/Label" android:text="Минимальная скидка"/>
+        <Spinner android:id="@+id/sp_discount" android:layout_width="match_parent" android:layout_height="48dp"/>
+        <TextView style="@style/Label" android:text="Инвентарь какой игры показывать"/>
+        <Spinner android:id="@+id/sp_game" android:layout_width="match_parent" android:layout_height="48dp"/>
+        <TextView style="@style/Label" android:text="«Умный» виджет: смена карточек"/>
+        <Spinner android:id="@+id/sp_flip" android:layout_width="match_parent" android:layout_height="48dp"/>
+        <TextView style="@style/Label" android:text="Как часто обновлять"/>
+        <Spinner android:id="@+id/sp_interval" android:layout_width="match_parent" android:layout_height="48dp"/>
+    </LinearLayout>
+
+    <!-- Сообщения -->
+    <LinearLayout style="@style/Card">
+        <TextView style="@style/CardTitle" android:text="Сообщения"/>
+        <TextView style="@style/Hint" android:text="Steam не даёт другим приложениям читать чаты. Поэтому виджет «Сообщения» берёт их из уведомлений приложения Steam: дайте доступ к уведомлениям — и новые сообщения начнут появляться на виджете."/>
+        <TextView android:id="@+id/notif_status" style="@style/Label" android:text="Доступ: нет"/>
+        <Button android:id="@+id/btn_notif" style="@style/BtnSecondary" android:text="Дать доступ к уведомлениям"/>
+    </LinearLayout>
+
+    <Button android:id="@+id/btn_refresh" style="@style/BtnPrimary" android:layout_marginTop="18dp" android:text="Обновить виджеты сейчас"/>
+    <TextView android:id="@+id/tv_updated" style="@style/Hint" android:gravity="center" android:layout_marginBottom="24dp" android:text="Ещё не обновлялось"/>
+</LinearLayout>
+</ScrollView>

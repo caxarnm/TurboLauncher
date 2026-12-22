@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+<item name="android:windowBackground">@color/bg</item>
+<item name="android:statusBarColor">@color/bg</item>
+<item name="android:navigationBarColor">@color/bg</item>
+<item name="android:colorAccent">@color/accent</item>
+</style>
+<style name="Card"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:orientation">vertical</item><item name="android:background">@drawable/card_bg</item><item name="android:padding">16dp</item><item name="android:layout_marginTop">14dp</item></style>
+<style name="CardTitle"><item name="android:layout_width">wrap_content</item><item name="android:layout_height">wrap_content</item><item name="android:textColor">@color/text</item><item name="android:textSize">17sp</item><item name="android:textStyle">bold</item></style>
+<style name="Hint"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:textColor">@color/muted</item><item name="android:textSize">13sp</item><item name="android:layout_marginTop">4dp</item></style>
+<style name="BtnPrimary"><item name="android:layout_width">match_parent</item><item name="android:layout_height">48dp</item><item name="android:background">@drawable/btn_primary</item><item name="android:textColor">@color/text</item><item name="android:textAllCaps">false</item><item name="android:textSize">15sp</item><item name="android:textStyle">bold</item><item name="android:layout_marginTop">12dp</item></style>
+<style name="BtnSecondary" parent="BtnPrimary"><item name="android:background">@drawable/btn_secondary</item><item name="android:textStyle">normal</item></style>
+<style name="Label"><item name="android:layout_width">match_parent</item><item name="android:layout_height">wrap_content</item><item name="android:textColor">@color/text2</item><item name="android:textSize">13sp</item><item name="android:layout_marginTop">12dp</item></style>
+</resources>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/bg_steam" android:padding="14dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+<TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Большие скидки" android:textSize="15sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" />
+<TextView android:id="@+id/subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Лучшие предложения Steam" android:textSize="11sp" android:textColor="#FF8F98A0"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/updated" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="9sp" android:textColor="#FF8F98A0"  android:singleLine="true" android:ellipsize="end" android:layout_marginEnd="2dp"/>
+<ImageView android:id="@+id/btn_refresh" android:layout_width="30dp" android:layout_height="30dp" android:padding="6dp" android:src="@drawable/ic_refresh" android:contentDescription="Обновить"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/row1" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+<ImageView android:id="@+id/row1_img" android:layout_width="92dp" android:layout_height="35dp" android:scaleType="fitXY" android:src="@drawable/placeholder"/>
+<LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="9dp">
+<TextView android:id="@+id/row1_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Название игры" android:textSize="13sp" android:textColor="#FFFFFFFF"  android:singleLine="true" android:ellipsize="end" />
+<TextView android:id="@+id/row1_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="199 ₽" android:textSize="12sp" android:textColor="#FFBEEE11"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/row1_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-90%" android:textSize="13sp" android:textColor="#FFBEEE11" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" android:background="@drawable/badge" android:paddingStart="7dp" android:paddingEnd="7dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:layout_marginStart="6dp"/>
+</LinearLayout><LinearLayout android:id="@+id/row2" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+<ImageView android:id="@+id/row2_img" android:layout_width="92dp" android:layout_height="35dp" android:scaleType="fitXY" android:src="@drawable/placeholder"/>
+<LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="9dp">
+<TextView android:id="@+id/row2_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Название игры" android:textSize="13sp" android:textColor="#FFFFFFFF"  android:singleLine="true" android:ellipsize="end" />
+<TextView android:id="@+id/row2_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="199 ₽" android:textSize="12sp" android:textColor="#FFBEEE11"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/row2_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-90%" android:textSize="13sp" android:textColor="#FFBEEE11" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" android:background="@drawable/badge" android:paddingStart="7dp" android:paddingEnd="7dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:layout_marginStart="6dp"/>
+</LinearLayout><LinearLayout android:id="@+id/row3" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+<ImageView android:id="@+id/row3_img" android:layout_width="92dp" android:layout_height="35dp" android:scaleType="fitXY" android:src="@drawable/placeholder"/>
+<LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="9dp">
+<TextView android:id="@+id/row3_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Название игры" android:textSize="13sp" android:textColor="#FFFFFFFF"  android:singleLine="true" android:ellipsize="end" />
+<TextView android:id="@+id/row3_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="199 ₽" android:textSize="12sp" android:textColor="#FFBEEE11"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/row3_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-90%" android:textSize="13sp" android:textColor="#FFBEEE11" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" android:background="@drawable/badge" android:paddingStart="7dp" android:paddingEnd="7dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:layout_marginStart="6dp"/>
+</LinearLayout><LinearLayout android:id="@+id/row4" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+<ImageView android:id="@+id/row4_img" android:layout_width="92dp" android:layout_height="35dp" android:scaleType="fitXY" android:src="@drawable/placeholder"/>
+<LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="9dp">
+<TextView android:id="@+id/row4_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Название игры" android:textSize="13sp" android:textColor="#FFFFFFFF"  android:singleLine="true" android:ellipsize="end" />
+<TextView android:id="@+id/row4_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="199 ₽" android:textSize="12sp" android:textColor="#FFBEEE11"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/row4_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-90%" android:textSize="13sp" android:textColor="#FFBEEE11" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" android:background="@drawable/badge" android:paddingStart="7dp" android:paddingEnd="7dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:layout_marginStart="6dp"/>
+</LinearLayout><LinearLayout android:id="@+id/row5" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginTop="8dp">
+<ImageView android:id="@+id/row5_img" android:layout_width="92dp" android:layout_height="35dp" android:scaleType="fitXY" android:src="@drawable/placeholder"/>
+<LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="9dp">
+<TextView android:id="@+id/row5_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Название игры" android:textSize="13sp" android:textColor="#FFFFFFFF"  android:singleLine="true" android:ellipsize="end" />
+<TextView android:id="@+id/row5_price" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="199 ₽" android:textSize="12sp" android:textColor="#FFBEEE11"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/row5_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-90%" android:textSize="13sp" android:textColor="#FFBEEE11" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" android:background="@drawable/badge" android:paddingStart="7dp" android:paddingEnd="7dp" android:paddingTop="3dp" android:paddingBottom="3dp" android:layout_marginStart="6dp"/>
+</LinearLayout>
+<TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="12sp" android:textColor="#FF8F98A0"  android:maxLines="3" android:ellipsize="end" android:visibility="gone" android:layout_marginTop="10dp"/>
+</LinearLayout>

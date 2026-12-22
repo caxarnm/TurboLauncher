@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="app_name">Claude Widgets</string>
+<string name="w_auto">Steam · умный</string><string name="w_auto_desc">Сам листает по очереди: профиль, распродажа, скидки, желаемое, инвентарь, сообщения</string>
+<string name="w_profile">Steam · профиль</string><string name="w_profile_desc">Аватар, статус, уровень и число игр</string>
+<string name="w_sale">Steam · распродажа</string><string name="w_sale_desc">Обложка текущей распродажи и лучшие скидки</string>
+<string name="w_deals">Steam · большие скидки</string><string name="w_deals_desc">Самые большие скидки магазина</string>
+<string name="w_dashboard">Steam · панель</string><string name="w_dashboard_desc">Профиль, недавние игры, друзья и скидки</string>
+<string name="w_inventory">Steam · инвентарь</string><string name="w_inventory_desc">Предметы из инвентаря CS2, Dota 2 и других</string>
+<string name="w_messages">Steam · сообщения</string><string name="w_messages_desc">Кто вам писал в Steam и кто из друзей в сети</string>
+<string name="w_wishlist">Steam · желаемое</string><string name="w_wishlist_desc">Игры из вашего списка желаемого со скидкой</string>
+</resources>

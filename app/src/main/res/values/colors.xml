@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<color name="launcher_bg">#FF1B2838</color>
+<color name="bg">#FF0F141B</color>
+<color name="text">#FFFFFFFF</color>
+<color name="text2">#FFC7D5E0</color>
+<color name="muted">#FF8F98A0</color>
+<color name="accent">#FF66C0F4</color>
+<color name="green">#FFBEEE11</color>
+</resources>

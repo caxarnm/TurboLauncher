@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <queries>
+        <package android:name="com.valvesoftware.android.steam.community" />
+        <package android:name="com.valvesoftware.android.steam.friendsui" />
+    </queries>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/AppTheme">
+
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.LoginActivity" android:exported="false" />
+
+        <receiver android:name=".widget.RefreshReceiver" android:exported="false" />
+
+        <service
+            android:name=".data.SteamNotificationListener"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <receiver android:name=".widget.SteamAutoWidget" android:exported="true" android:label="@string/w_auto">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_auto" />
+        </receiver>
+        <receiver android:name=".widget.ProfileWidget" android:exported="true" android:label="@string/w_profile">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_profile" />
+        </receiver>
+        <receiver android:name=".widget.SaleWidget" android:exported="true" android:label="@string/w_sale">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_sale" />
+        </receiver>
+        <receiver android:name=".widget.DealsWidget" android:exported="true" android:label="@string/w_deals">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_deals" />
+        </receiver>
+        <receiver android:name=".widget.DashboardWidget" android:exported="true" android:label="@string/w_dashboard">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_dashboard" />
+        </receiver>
+        <receiver android:name=".widget.InventoryWidget" android:exported="true" android:label="@string/w_inventory">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_inventory" />
+        </receiver>
+        <receiver android:name=".widget.MessagesWidget" android:exported="true" android:label="@string/w_messages">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_messages" />
+        </receiver>
+        <receiver android:name=".widget.WishlistWidget" android:exported="true" android:label="@string/w_wishlist">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_wishlist" />
+        </receiver>
+    </application>
+</manifest>

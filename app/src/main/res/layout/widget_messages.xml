@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/bg_steam" android:padding="14dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+<LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+<TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Сообщения Steam" android:textSize="15sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" />
+<TextView android:id="@+id/subtitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Кто вам писал" android:textSize="11sp" android:textColor="#FF8F98A0"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/updated" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="" android:textSize="9sp" android:textColor="#FF8F98A0"  android:singleLine="true" android:ellipsize="end" android:layout_marginEnd="2dp"/>
+<ImageView android:id="@+id/btn_refresh" android:layout_width="30dp" android:layout_height="30dp" android:padding="6dp" android:src="@drawable/ic_refresh" android:contentDescription="Обновить"/>
+</LinearLayout>
+<LinearLayout android:id="@+id/m1" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView android:id="@+id/m1_from" android:layout_width="0dp" android:layout_height="wrap_content" android:text="Друг" android:textSize="13sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" android:layout_weight="1"/>
+<TextView android:id="@+id/m1_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="12:30" android:textSize="10sp" android:textColor="#FF8F98A0"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/m1_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Привет! Го в катку?" android:textSize="12sp" android:textColor="#FFC7D5E0"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout><LinearLayout android:id="@+id/m2" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView android:id="@+id/m2_from" android:layout_width="0dp" android:layout_height="wrap_content" android:text="Друг" android:textSize="13sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" android:layout_weight="1"/>
+<TextView android:id="@+id/m2_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="12:30" android:textSize="10sp" android:textColor="#FF8F98A0"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/m2_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Привет! Го в катку?" android:textSize="12sp" android:textColor="#FFC7D5E0"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout><LinearLayout android:id="@+id/m3" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView android:id="@+id/m3_from" android:layout_width="0dp" android:layout_height="wrap_content" android:text="Друг" android:textSize="13sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" android:layout_weight="1"/>
+<TextView android:id="@+id/m3_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="12:30" android:textSize="10sp" android:textColor="#FF8F98A0"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/m3_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Привет! Го в катку?" android:textSize="12sp" android:textColor="#FFC7D5E0"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout><LinearLayout android:id="@+id/m4" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="8dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+<TextView android:id="@+id/m4_from" android:layout_width="0dp" android:layout_height="wrap_content" android:text="Друг" android:textSize="13sp" android:textColor="#FFFFFFFF" android:textStyle="bold" android:singleLine="true" android:ellipsize="end" android:layout_weight="1"/>
+<TextView android:id="@+id/m4_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="12:30" android:textSize="10sp" android:textColor="#FF8F98A0"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/m4_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Привет! Го в катку?" android:textSize="12sp" android:textColor="#FFC7D5E0"  android:singleLine="true" android:ellipsize="end" />
+</LinearLayout>
+<TextView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="12sp" android:textColor="#FF8F98A0"  android:maxLines="4" android:ellipsize="end" android:visibility="gone" android:layout_marginTop="8dp"/>
+<TextView android:id="@+id/friends" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="" android:textSize="11sp" android:textColor="#FF66C0F4"  android:singleLine="true" android:ellipsize="end" android:layout_marginTop="8dp"/>
+</LinearLayout>
